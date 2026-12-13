@@ -926,7 +926,7 @@ SWIGEXPORT jint JNICALL Java_highs_highsJNI_HIGHS_1VERSION_1PATCH_1get(JNIEnv *j
   
   (void)jenv;
   (void)jcls;
-  result = (int)(0);
+  result = (int)(1);
   jresult = (jint)result; 
   return jresult;
 }
@@ -4138,6 +4138,23 @@ SWIGEXPORT void JNICALL Java_highs_highsJNI_HighsProfiling_1solveCall(JNIEnv *je
 }
 
 
+SWIGEXPORT jboolean JNICALL Java_highs_highsJNI_HighsProfiling_1validClock(JNIEnv *jenv, jclass jcls, jlong jarg1, jobject jarg1_, jlong jarg2) {
+  jboolean jresult = 0 ;
+  HighsProfiling *arg1 = (HighsProfiling *) 0 ;
+  HighsInt arg2 ;
+  bool result;
+  
+  (void)jenv;
+  (void)jcls;
+  (void)jarg1_;
+  arg1 = *(HighsProfiling **)&jarg1; 
+  arg2 = (HighsInt)jarg2; 
+  result = (bool)((HighsProfiling const *)arg1)->validClock(arg2);
+  jresult = (jboolean)result; 
+  return jresult;
+}
+
+
 SWIGEXPORT jlong JNICALL Java_highs_highsJNI_new_1HighsProfiling(JNIEnv *jenv, jclass jcls) {
   jlong jresult = 0 ;
   HighsProfiling *result = 0 ;
@@ -5784,6 +5801,18 @@ SWIGEXPORT jboolean JNICALL Java_highs_highsJNI_kExtendInvertWhenAddingRows_1get
   (void)jcls;
   result = (bool)(bool)kExtendInvertWhenAddingRows;
   jresult = (jboolean)result; 
+  return jresult;
+}
+
+
+SWIGEXPORT jlong JNICALL Java_highs_highsJNI_kSimplexCallbackFrequencyDefault_1get(JNIEnv *jenv, jclass jcls) {
+  jlong jresult = 0 ;
+  HighsInt result;
+  
+  (void)jenv;
+  (void)jcls;
+  result = (HighsInt)(HighsInt)kSimplexCallbackFrequencyDefault;
+  jresult = (jlong)result; 
   return jresult;
 }
 
@@ -10248,6 +10277,17 @@ SWIGEXPORT void JNICALL Java_highs_highsJNI_HighsModel_1objectiveGradient(JNIEnv
 }
 
 
+SWIGEXPORT void JNICALL Java_highs_highsJNI_HighsModel_1flipObjectiveAndSense(JNIEnv *jenv, jclass jcls, jlong jarg1, jobject jarg1_) {
+  HighsModel *arg1 = (HighsModel *) 0 ;
+  
+  (void)jenv;
+  (void)jcls;
+  (void)jarg1_;
+  arg1 = *(HighsModel **)&jarg1; 
+  (arg1)->flipObjectiveAndSense();
+}
+
+
 SWIGEXPORT jlong JNICALL Java_highs_highsJNI_new_1HighsModel(JNIEnv *jenv, jclass jcls) {
   jlong jresult = 0 ;
   HighsModel *result = 0 ;
@@ -11538,7 +11578,7 @@ SWIGEXPORT jint JNICALL Java_highs_highsJNI_Highs_1assessPrimalSolution(JNIEnv *
     SWIG_JavaThrowException(jenv, SWIG_JavaNullPointerException, "bool & is null");
     return 0;
   } 
-  result = (HighsStatus)((Highs const *)arg1)->assessPrimalSolution(*arg2,*arg3,*arg4);
+  result = (HighsStatus)(arg1)->assessPrimalSolution(*arg2,*arg3,*arg4);
   jresult = (jint)result; 
   return jresult;
 }
@@ -16320,6 +16360,18 @@ SWIGEXPORT void JNICALL Java_highs_highsJNI_Highs_1resetThreadScheduler_1_1SWIG_
 }
 
 
+SWIGEXPORT jlong JNICALL Java_highs_highsJNI_Highs_1getThreadSchedulerNumThreads(JNIEnv *jenv, jclass jcls) {
+  jlong jresult = 0 ;
+  HighsInt result;
+  
+  (void)jenv;
+  (void)jcls;
+  result = (HighsInt)Highs::getThreadSchedulerNumThreads();
+  jresult = (jlong)result; 
+  return jresult;
+}
+
+
 SWIGEXPORT jint JNICALL Java_highs_highsJNI_Highs_1initializeExtras_1_1SWIG_10(JNIEnv *jenv, jclass jcls, jstring jarg1, jboolean jarg2) {
   jint jresult = 0 ;
   std::string *arg1 = 0 ;
@@ -16430,6 +16482,76 @@ SWIGEXPORT void JNICALL Java_highs_highsJNI_Highs_1setProfiling(JNIEnv *jenv, jc
 }
 
 
+SWIGEXPORT jint JNICALL Java_highs_highsJNI_Highs_1negativeArgumentError(JNIEnv *jenv, jclass jcls, jlong jarg1, jobject jarg1_, jstring jarg2, jstring jarg3) {
+  jint jresult = 0 ;
+  Highs *arg1 = (Highs *) 0 ;
+  std::string *arg2 = 0 ;
+  std::string *arg3 = 0 ;
+  HighsStatus result;
+  
+  (void)jenv;
+  (void)jcls;
+  (void)jarg1_;
+  arg1 = *(Highs **)&jarg1; 
+  if(!jarg2) {
+    SWIG_JavaThrowException(jenv, SWIG_JavaNullPointerException, "null string");
+    return 0;
+  }
+  const char *arg2_pstr = (const char *)jenv->GetStringUTFChars(jarg2, 0); 
+  if (!arg2_pstr) return 0;
+  std::string arg2_str(arg2_pstr);
+  arg2 = &arg2_str;
+  jenv->ReleaseStringUTFChars(jarg2, arg2_pstr); 
+  if(!jarg3) {
+    SWIG_JavaThrowException(jenv, SWIG_JavaNullPointerException, "null string");
+    return 0;
+  }
+  const char *arg3_pstr = (const char *)jenv->GetStringUTFChars(jarg3, 0); 
+  if (!arg3_pstr) return 0;
+  std::string arg3_str(arg3_pstr);
+  arg3 = &arg3_str;
+  jenv->ReleaseStringUTFChars(jarg3, arg3_pstr); 
+  result = (HighsStatus)((Highs const *)arg1)->negativeArgumentError((std::string const &)*arg2,(std::string const &)*arg3);
+  jresult = (jint)result; 
+  return jresult;
+}
+
+
+SWIGEXPORT jint JNICALL Java_highs_highsJNI_Highs_1nullArgumentError(JNIEnv *jenv, jclass jcls, jlong jarg1, jobject jarg1_, jstring jarg2, jstring jarg3) {
+  jint jresult = 0 ;
+  Highs *arg1 = (Highs *) 0 ;
+  std::string *arg2 = 0 ;
+  std::string *arg3 = 0 ;
+  HighsStatus result;
+  
+  (void)jenv;
+  (void)jcls;
+  (void)jarg1_;
+  arg1 = *(Highs **)&jarg1; 
+  if(!jarg2) {
+    SWIG_JavaThrowException(jenv, SWIG_JavaNullPointerException, "null string");
+    return 0;
+  }
+  const char *arg2_pstr = (const char *)jenv->GetStringUTFChars(jarg2, 0); 
+  if (!arg2_pstr) return 0;
+  std::string arg2_str(arg2_pstr);
+  arg2 = &arg2_str;
+  jenv->ReleaseStringUTFChars(jarg2, arg2_pstr); 
+  if(!jarg3) {
+    SWIG_JavaThrowException(jenv, SWIG_JavaNullPointerException, "null string");
+    return 0;
+  }
+  const char *arg3_pstr = (const char *)jenv->GetStringUTFChars(jarg3, 0); 
+  if (!arg3_pstr) return 0;
+  std::string arg3_str(arg3_pstr);
+  arg3 = &arg3_str;
+  jenv->ReleaseStringUTFChars(jarg3, arg3_pstr); 
+  result = (HighsStatus)((Highs const *)arg1)->nullArgumentError((std::string const &)*arg2,(std::string const &)*arg3);
+  jresult = (jint)result; 
+  return jresult;
+}
+
+
 SWIGEXPORT jint JNICALL Java_highs_highsJNI_Highs_1optimizeHighs(JNIEnv *jenv, jclass jcls, jlong jarg1, jobject jarg1_) {
   jint jresult = 0 ;
   Highs *arg1 = (Highs *) 0 ;
@@ -16485,21 +16607,6 @@ SWIGEXPORT jint JNICALL Java_highs_highsJNI_Highs_1optimizeModelTryCatch(JNIEnv 
   (void)jarg1_;
   arg1 = *(Highs **)&jarg1; 
   result = (HighsStatus)(arg1)->optimizeModelTryCatch();
-  jresult = (jint)result; 
-  return jresult;
-}
-
-
-SWIGEXPORT jint JNICALL Java_highs_highsJNI_Highs_1calledOptimizeModel(JNIEnv *jenv, jclass jcls, jlong jarg1, jobject jarg1_) {
-  jint jresult = 0 ;
-  Highs *arg1 = (Highs *) 0 ;
-  HighsStatus result;
-  
-  (void)jenv;
-  (void)jcls;
-  (void)jarg1_;
-  arg1 = *(Highs **)&jarg1; 
-  result = (HighsStatus)(arg1)->calledOptimizeModel();
   jresult = (jint)result; 
   return jresult;
 }
