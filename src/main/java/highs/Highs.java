@@ -1082,6 +1082,10 @@ public class Highs {
     highsJNI.Highs_resetThreadScheduler__SWIG_1();
   }
 
+  public static long getThreadSchedulerNumThreads() {
+    return highsJNI.Highs_getThreadSchedulerNumThreads();
+  }
+
   public static HighsStatus initializeExtras(String directory, boolean search_if_empty) {
     return HighsStatus.swigToEnum(highsJNI.Highs_initializeExtras__SWIG_0(directory, search_if_empty));
   }
@@ -1110,6 +1114,14 @@ public class Highs {
     highsJNI.Highs_setProfiling(swigCPtr, this, HighsProfiling.getCPtr(profiling), profiling);
   }
 
+  public HighsStatus negativeArgumentError(String method, String argument) {
+    return HighsStatus.swigToEnum(highsJNI.Highs_negativeArgumentError(swigCPtr, this, method, argument));
+  }
+
+  public HighsStatus nullArgumentError(String method, String argument) {
+    return HighsStatus.swigToEnum(highsJNI.Highs_nullArgumentError(swigCPtr, this, method, argument));
+  }
+
   public HighsStatus optimizeHighs() {
     return HighsStatus.swigToEnum(highsJNI.Highs_optimizeHighs(swigCPtr, this));
   }
@@ -1124,10 +1136,6 @@ public class Highs {
 
   public HighsStatus optimizeModelTryCatch() {
     return HighsStatus.swigToEnum(highsJNI.Highs_optimizeModelTryCatch(swigCPtr, this));
-  }
-
-  public HighsStatus calledOptimizeModel() {
-    return HighsStatus.swigToEnum(highsJNI.Highs_calledOptimizeModel(swigCPtr, this));
   }
 
   public HighsSimplexStats getSimplexStats() {

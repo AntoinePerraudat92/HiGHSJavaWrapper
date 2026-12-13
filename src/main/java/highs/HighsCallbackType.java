@@ -22,6 +22,7 @@ public final class HighsCallbackType {
   public final static HighsCallbackType kCallbackMipUserSolution = new HighsCallbackType("kCallbackMipUserSolution");
   public final static HighsCallbackType kCallbackQpFirstFeasiblePoint = new HighsCallbackType("kCallbackQpFirstFeasiblePoint");
   public final static HighsCallbackType kCallbackQpInterrupt = new HighsCallbackType("kCallbackQpInterrupt");
+  public final static HighsCallbackType kCallbackPdlpInterrupt = new HighsCallbackType("kCallbackPdlpInterrupt");
   public final static HighsCallbackType kCallbackMax = new HighsCallbackType("kCallbackMax", highsJNI.kCallbackMax_get());
   public final static HighsCallbackType kNumCallbackType = new HighsCallbackType("kNumCallbackType");
 
@@ -59,7 +60,7 @@ public final class HighsCallbackType {
     swigNext = this.swigValue+1;
   }
 
-  private static HighsCallbackType[] swigValues = { kCallbackMin, kCallbackLogging, kCallbackSimplexInterrupt, kCallbackIpmInterrupt, kCallbackMipSolution, kCallbackMipImprovingSolution, kCallbackMipLogging, kCallbackMipInterrupt, kCallbackMipGetCutPool, kCallbackMipDefineLazyConstraints, kCallbackMipUserSolution, kCallbackQpFirstFeasiblePoint, kCallbackQpInterrupt, kCallbackMax, kNumCallbackType };
+  private static HighsCallbackType[] swigValues = { kCallbackMin, kCallbackLogging, kCallbackSimplexInterrupt, kCallbackIpmInterrupt, kCallbackMipSolution, kCallbackMipImprovingSolution, kCallbackMipLogging, kCallbackMipInterrupt, kCallbackMipGetCutPool, kCallbackMipDefineLazyConstraints, kCallbackMipUserSolution, kCallbackQpFirstFeasiblePoint, kCallbackQpInterrupt, kCallbackPdlpInterrupt, kCallbackMax, kNumCallbackType };
   private static int swigNext = 0;
   private final int swigValue;
   private final String swigName;

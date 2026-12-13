@@ -263,6 +263,7 @@ public class highsJNI {
   public final static native long HighsProfiling_numCall__SWIG_0(long jarg1, HighsProfiling jarg1_, long jarg2, long jarg3);
   public final static native long HighsProfiling_numCall__SWIG_1(long jarg1, HighsProfiling jarg1_, long jarg2);
   public final static native void HighsProfiling_solveCall(long jarg1, HighsProfiling jarg1_, String jarg2, boolean jarg3);
+  public final static native boolean HighsProfiling_validClock(long jarg1, HighsProfiling jarg1_, long jarg2);
   public final static native long new_HighsProfiling();
   public final static native void delete_HighsProfiling(long jarg1);
   public final static native void HighsSimplexStats_valid_set(long jarg1, HighsSimplexStats jarg1_, boolean jarg2);
@@ -379,6 +380,7 @@ public class highsJNI {
   public final static native long kNoThreadInstance_get();
   public final static native boolean kAllowDeveloperAssert_get();
   public final static native boolean kExtendInvertWhenAddingRows_get();
+  public final static native long kSimplexCallbackFrequencyDefault_get();
   public final static native int HighsLogType_kInfo_get();
   public final static native int kSimplexScaleStrategyMin_get();
   public final static native int kSimplexScaleStrategyOff_get();
@@ -692,6 +694,7 @@ public class highsJNI {
   public final static native void HighsModel_clear(long jarg1, HighsModel jarg1_);
   public final static native double HighsModel_objectiveValue(long jarg1, HighsModel jarg1_, long jarg2, DoubleVector jarg2_);
   public final static native void HighsModel_objectiveGradient(long jarg1, HighsModel jarg1_, long jarg2, DoubleVector jarg2_, long jarg3, DoubleVector jarg3_);
+  public final static native void HighsModel_flipObjectiveAndSense(long jarg1, HighsModel jarg1_);
   public final static native long new_HighsModel();
   public final static native void delete_HighsModel(long jarg1);
   public final static native int HighsStatus_kError_get();
@@ -965,6 +968,7 @@ public class highsJNI {
   public final static native int Highs_initializeMultiThreading(long jarg1, Highs jarg1_);
   public final static native void Highs_resetThreadScheduler__SWIG_0(boolean jarg1);
   public final static native void Highs_resetThreadScheduler__SWIG_1();
+  public final static native long Highs_getThreadSchedulerNumThreads();
   public final static native int Highs_initializeExtras__SWIG_0(String jarg1, boolean jarg2);
   public final static native int Highs_initializeExtras__SWIG_1(String jarg1);
   public final static native void Highs_initializeProfiling(long jarg1, Highs jarg1_, long jarg2, HighsProfiling jarg2_);
@@ -972,11 +976,12 @@ public class highsJNI {
   public final static native void Highs_resetProfiling(long jarg1, Highs jarg1_);
   public final static native void Highs_clearProfiling(long jarg1, Highs jarg1_);
   public final static native void Highs_setProfiling(long jarg1, Highs jarg1_, long jarg2, HighsProfiling jarg2_);
+  public final static native int Highs_negativeArgumentError(long jarg1, Highs jarg1_, String jarg2, String jarg3);
+  public final static native int Highs_nullArgumentError(long jarg1, Highs jarg1_, String jarg2, String jarg3);
   public final static native int Highs_optimizeHighs(long jarg1, Highs jarg1_);
   public final static native int Highs_optimizeLp(long jarg1, Highs jarg1_);
   public final static native int Highs_optimizeModel(long jarg1, Highs jarg1_);
   public final static native int Highs_optimizeModelTryCatch(long jarg1, Highs jarg1_);
-  public final static native int Highs_calledOptimizeModel(long jarg1, Highs jarg1_);
   public final static native long Highs_getSimplexStats(long jarg1, Highs jarg1_);
   public final static native void Highs_reportSimplexStats(long jarg1, Highs jarg1_, long jarg2);
   public final static native int Highs_putIterate(long jarg1, Highs jarg1_);

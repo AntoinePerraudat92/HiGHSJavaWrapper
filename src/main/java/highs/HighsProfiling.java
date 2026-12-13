@@ -219,6 +219,10 @@ public class HighsProfiling {
     highsJNI.HighsProfiling_solveCall(swigCPtr, this, model, submip);
   }
 
+  public boolean validClock(long profiling_clock) {
+    return highsJNI.HighsProfiling_validClock(swigCPtr, this, profiling_clock);
+  }
+
   public HighsProfiling() {
     this(highsJNI.new_HighsProfiling(), true);
   }

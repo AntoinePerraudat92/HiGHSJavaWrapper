@@ -108,6 +108,10 @@ public class HighsModel {
     highsJNI.HighsModel_objectiveGradient(swigCPtr, this, DoubleVector.getCPtr(solution), solution, DoubleVector.getCPtr(gradient), gradient);
   }
 
+  public void flipObjectiveAndSense() {
+    highsJNI.HighsModel_flipObjectiveAndSense(swigCPtr, this);
+  }
+
   public HighsModel() {
     this(highsJNI.new_HighsModel(), true);
   }
